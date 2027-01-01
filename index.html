@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Kaïs</title>
+<style>
+  :root { --fond:#07172e; --carte:#0f2a52; --bleu:#4da3ff; --texte:#eaf3ff; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; scroll-snap-type:y proximity; }
+  body { background:var(--fond); color:var(--texte); font-family:system-ui,sans-serif; line-height:1.6; }
+  nav { position:fixed; top:0; width:100%; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:12px; background:var(--carte); z-index:1; }
+  nav a { color:var(--texte); text-decoration:none; }
+  nav a:hover { color:var(--bleu); }
+  section { min-height:100vh; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:center; padding:80px 8%; }
+  section > * { opacity:0; transform:translateY(40px); transition:.6s; }
+  section.visible > * { opacity:1; transform:none; }
+  h1, h2 { color:var(--bleu); }
+  h1 { font-size:3rem; }
+  section a { color:var(--bleu); }
+  @media (prefers-reduced-motion:reduce) { section > * { transition:none; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#parcours">Parcours</a>
+  <a href="#competences">Compétences</a>
+  <a href="#projets">Projets</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="accueil">
+  <h1>Kaïs</h1>
+  <p>Étudiant en BTS SIO</p>
+</section>
+
+<section id="parcours">
+  <h2>Parcours</h2>
+  <p>Écris ton parcours ici.</p>
+</section>
+
+<section id="competences">
+  <h2>Compétences</h2>
+  <ul>
+    <li>Compétence 1</li>
+    <li>Compétence 2</li>
+  </ul>
+</section>
+
+<section id="projets">
+  <h2>Projets</h2>
+  <p>Décris tes projets ici.</p>
+  <!-- Pour une photo : <img src="photo.jpg" alt="description" width="300"> -->
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:kaisdelord5@gmail.com">kaisdelord5@gmail.com</a></p>
+  <p>06 62 55 40 77</p>
+</section>
+
+<script>
+  // Relance l'animation à chaque passage, en descendant comme en remontant
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.forEach(e => e.target.classList.toggle('visible', e.isIntersecting));
+  }, { threshold: 0.2 });
+  document.querySelectorAll('section').forEach(s => observateur.observe(s));
+</script>
+</body>
+</html>
